@@ -2925,7 +2925,7 @@ header#ttr_header.parish-header {
 .seasonal-intro { margin: -8px 0 20px; color: #62675c; }
 .seasonal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
 .schedule-card-heading h4 { margin: 0; font-size: 19px; font-weight: 500; line-height: 1.35; color: #303e34; }
-.mass-time small { font-size: 0.65em; font-weight: 400; color: #62675c; margin-left: 2px; }
+.mass-time small, .schedule-card .mass-time small { font-size: 0.65em; font-weight: 400; color: #62675c; margin-left: 2px; }
 .schedule-note { font-style: italic; }
 .schedule-list > div > dd:first-child { margin-top: 0; }
 .seasonal-link, .seasonal-card a[href^="tel:"] { color: #3f5236; font-weight: 500; text-decoration: none; border-bottom: 1px solid #c9d1bd; }
