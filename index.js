@@ -175,3 +175,32 @@ const korizmaBlock = document.getElementById("korizma-schedule");
 if (korizmaBlock) {
   korizmaBlock.style.display = isKorizmaVisible ? "block" : "none";
 }
+
+// Došašće: from the Saturday before the first Sunday of Advent to Badnjak
+// (24. prosinca). The first Sunday of Advent is four Sundays before Christmas.
+function adventRange(year) {
+  const christmas = new Date(year, 11, 25);
+  const fourthSunday = new Date(year, 11, 25 - (christmas.getDay() || 7));
+  const firstSunday = new Date(year, 11, fourthSunday.getDate() - 21);
+  return {
+    from: new Date(year, firstSunday.getMonth(), firstSunday.getDate() - 1),
+    to: new Date(year, 11, 25), // exclusive: hidden from Božić onwards
+  };
+}
+
+const advent = adventRange(now.getFullYear());
+const isAdvent = now >= advent.from && now < advent.to;
+
+// The notice's text is written for one year, so only show it in that year.
+const adventBlock = document.getElementById("advent-schedule");
+if (adventBlock) {
+  const sameYear = Number(adventBlock.dataset.year) === now.getFullYear();
+  adventBlock.style.display = isAdvent && sameYear ? "block" : "none";
+}
+
+// During Advent the weekday morning Mass is the zornica.
+if (isAdvent) {
+  document.querySelectorAll("[data-advent]").forEach((el) => {
+    el.textContent = el.dataset.advent;
+  });
+}
