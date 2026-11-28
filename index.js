@@ -204,3 +204,44 @@ if (isAdvent) {
     el.textContent = el.dataset.advent;
   });
 }
+
+// Raspored blagoslova obitelji: shown until the last listed day, with today
+// highlighted and past days faded. The search box filters by street name.
+const blessingBlock = document.getElementById("blessing-schedule");
+if (blessingBlock) {
+  const pad = (n) => String(n).padStart(2, "0");
+  const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const rows = [...blessingBlock.querySelectorAll("[data-date]")];
+  const lastDay = rows.length ? rows[rows.length - 1].dataset.date : "";
+  blessingBlock.style.display = today <= lastDay ? "block" : "none";
+  rows.forEach((row) => {
+    row.classList.toggle("is-past", row.dataset.date < today);
+    row.classList.toggle("is-today", row.dataset.date === today);
+  });
+
+  // Case- and diacritic-insensitive, so "sisanska" finds "Šišanska".
+  const fold = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase();
+  const search = document.getElementById("blessing-search");
+  const empty = document.getElementById("blessing-empty");
+  const streetsOf = rows.map((row) => {
+    const p = row.querySelector(".blessing-streets");
+    return { p, text: p.textContent };
+  });
+  const escapeHtml = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  if (search) {
+    search.addEventListener("input", () => {
+      const q = fold(search.value.trim());
+      let shown = 0;
+      rows.forEach((row, i) => {
+        const { p, text } = streetsOf[i];
+        const at = q ? fold(text).indexOf(q) : -1;
+        const match = !q || at !== -1;
+        row.hidden = !match;
+        if (match) shown++;
+        p.innerHTML = at === -1 ? escapeHtml(text)
+          : escapeHtml(text.slice(0, at)) + "<mark>" + escapeHtml(text.slice(at, at + q.length)) + "</mark>" + escapeHtml(text.slice(at + q.length));
+      });
+      if (empty) empty.hidden = shown > 0;
+    });
+  }
+}

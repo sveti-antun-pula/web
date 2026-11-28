@@ -2915,3 +2915,45 @@ header#ttr_header.parish-header {
   .parish-contact-item + .parish-contact-item { border-top: 1px solid #dfdfd4; }
   .parish-contact a { padding-bottom: 0; }
 }
+
+/* Privremene sezonske obavijesti (došašće, blagoslov obitelji). */
+.seasonal-schedules > .seasonal-card { margin-top: 28px; padding: 32px; background: #f7f5f0; line-height: 1.6; }
+.seasonal-card-header { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+.seasonal-card-header .parish-topic-icon { background: #fff; }
+.seasonal-eyebrow { margin: 0 0 2px; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #8a6d3b; }
+.seasonal-card-header h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 26px; font-weight: 400; line-height: 1.25; color: #303e34; }
+.seasonal-intro { margin: -8px 0 20px; color: #62675c; }
+.seasonal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.schedule-card-heading h4 { margin: 0; font-size: 19px; font-weight: 500; line-height: 1.35; color: #303e34; }
+.mass-time small { font-size: 0.65em; font-weight: 400; color: #62675c; margin-left: 2px; }
+.schedule-note { font-style: italic; }
+.schedule-list > div > dd:first-child { margin-top: 0; }
+.seasonal-link, .seasonal-card a[href^="tel:"] { color: #3f5236; font-weight: 500; text-decoration: none; border-bottom: 1px solid #c9d1bd; }
+.seasonal-link:hover, .seasonal-card a[href^="tel:"]:hover { border-bottom-color: #3f5236; }
+.seasonal-card a[href^="tel:"] { white-space: nowrap; }
+
+.blessing-card { padding: 22px 26px 10px; }
+.blessing-search { display: block; margin-bottom: 8px; }
+.blessing-search span { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; color: #303e34; }
+.blessing-search input { width: 100%; max-width: 360px; box-sizing: border-box; padding: 10px 14px; border: 1px solid #d9d5ca; border-radius: 8px; font: inherit; font-size: 16px; color: #303e34; background: #fff; }
+.blessing-search input:focus { outline: none; border-color: #6f8463; box-shadow: 0 0 0 3px rgba(111, 132, 99, 0.18); }
+.blessing-empty { margin: 12px 0; color: #62675c; }
+.blessing-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+.blessing-list li { display: flex; gap: 16px; padding: 14px 0; border-top: 1px solid #efede7; }
+.blessing-list li[hidden] { display: none; }
+.blessing-date { flex: 0 0 76px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: flex-start; padding: 6px 4px; border-radius: 8px; background: #f1f3ec; color: #3f5236; line-height: 1.15; text-align: center; }
+.blessing-day { font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.blessing-month { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+.blessing-weekday { margin-top: 2px; font-size: 11px; color: #6b6f64; }
+.blessing-streets { margin: 2px 0 0; font-size: 15px; line-height: 1.6; color: #383b35; }
+.blessing-list li.is-past { opacity: 0.45; }
+.blessing-list li.is-today .blessing-date { background: #3f5236; color: #fff; }
+.blessing-list li.is-today .blessing-weekday { color: #e4e9dc; }
+.blessing-list li.is-today .blessing-streets::before { content: "Danas"; display: inline-block; margin-right: 8px; padding: 0 8px; border-radius: 10px; background: #e4e9dc; color: #3f5236; font-size: 12px; font-weight: 600; line-height: 1.7; vertical-align: 1px; }
+.blessing-list mark { background: #f3e6b8; color: inherit; border-radius: 3px; padding: 0 1px; }
+@media (max-width: 767px) {
+  .seasonal-schedules > .seasonal-card { padding: 20px 14px; }
+  .seasonal-card-header h3 { font-size: 22px; }
+  .seasonal-grid, .blessing-list { grid-template-columns: minmax(0, 1fr); }
+  .blessing-card { padding: 18px 18px 6px; }
+}
