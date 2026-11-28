@@ -198,10 +198,15 @@ if (adventBlock) {
   adventBlock.style.display = isAdvent && sameYear ? "block" : "none";
 }
 
-// During Advent the weekday morning Mass is the zornica.
+// During Advent the weekday and Saturday morning Mass is the zornica.
 if (isAdvent) {
   document.querySelectorAll("[data-advent]").forEach((el) => {
     el.textContent = el.dataset.advent;
+    if (el.dataset.adventNote) {
+      const note = document.createElement("small");
+      note.textContent = el.dataset.adventNote;
+      el.append(" ", note);
+    }
   });
 }
 
