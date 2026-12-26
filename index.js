@@ -128,22 +128,22 @@ const christmasVisibilityRanges = [
 ];
 
 const isChristmasVisible = christmasVisibilityRanges.some(({ from, to }) => {
-  return now >= from && now <= to;
+  // "to" is the last day shown, so hide only once that day has ended.
+  const end = new Date(to.getFullYear(), to.getMonth(), to.getDate() + 1);
+  return now >= from && now < end;
 });
 
 const container = document.getElementById("christmas-schedule");
 if (container) container.style.display = isChristmasVisible ? "block" : "none";
 
 const dateMap = {
-  "badnjak-date": "2025-12-24",
-  "bozic-date": "2025-12-25",
-  "stjepan-date": "2025-12-26",
-  "sveta-obitelj-date": "2025-12-28",
-  "stara-godina-date": "2025-12-31",
-  "nova-godina-date": "2026-01-01",
-  "druga-nedjelja-date": "2026-01-04",
-  "bogojavljenje-date": "2026-01-06",
-  "krstenje-gospodinovo-date": "2026-01-12",
+  "stjepan-date": "2026-12-26",
+  "sveta-obitelj-date": "2026-12-27",
+  "stara-godina-date": "2026-12-31",
+  "nova-godina-date": "2027-01-01",
+  "druga-nedjelja-date": "2027-01-03",
+  "bogojavljenje-date": "2027-01-06",
+  "krstenje-gospodinovo-date": "2027-01-10",
 };
 
 const format = (dateStr) => {
