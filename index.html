@@ -10,7 +10,7 @@
       type="text/css"
       media="screen"
     />
-    <link rel="stylesheet" href="style.css" type="text/css" media="screen" />
+    <link rel="stylesheet" href="style.css?v=20261226" type="text/css" media="screen" />
     <!-- <script type="text/javascript" src="totop.js">
    </script> -->
   </head>
@@ -278,47 +278,29 @@
   </div>
 </section>
 <!-- BLAGOSLOV OBITELJI -->
+<!-- BOŽIĆ (prikazuje se od data-from do kraja dana data-until; za iduću
+     godinu promijeniti datume, mise i oba atributa) -->
+<section class="holiday-block seasonal-card christmas-card" id="christmas-schedule" data-from="2026-12-23" data-until="2027-01-10" aria-labelledby="christmas-title">
+  <div class="seasonal-card-header">
+    <span class="parish-topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 1.5 1.7 7.3 5.3 1.7-5.3 1.7L12 22.5l-1.7-10.3L5 10.5l5.3-1.7Z" fill="currentColor"/><path d="m6.5 5 2 2M17.5 5l-2 2M6.5 16l2-2M17.5 16l-2-2"/></svg></span>
+    <div><p class="seasonal-eyebrow">Božić 2026.</p><h3 id="christmas-title">Bogoslužje u božićno vrijeme</h3></div>
+  </div>
+  <p class="seasonal-intro">Sretan i blagoslovljen Božić i nova 2027. godina!</p>
+  <div class="seasonal-grid">
+    <article class="schedule-card"><div class="schedule-card-heading"><span class="parish-topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6M9 5h6M4 21V12l8-5 8 5v9H4Z"/><path d="M10 21v-6h4v6"/></svg></span><h4>Prosinac i Nova godina</h4></div><dl class="schedule-list">
+      <div><dt>Sv. Stjepan<br /><strong>Subota, 26. prosinca 2026.</strong></dt><dd><span class="mass-time">8:00</span><span class="mass-time">10:30</span><span class="mass-time">18:00</span></dd></div>
+      <div><dt>Sveta Obitelj<br /><strong>Nedjelja, 27. prosinca 2026.</strong></dt><dd><span class="mass-time">8:00</span><span class="mass-time">10:30</span><span class="mass-time">12:00</span><span class="mass-time">18:00</span></dd></div>
+      <div><dt>Stara godina<br /><strong>Četvrtak, 31. prosinca 2026.</strong></dt><dd><span class="mass-time">7:00</span><span class="mass-time">18:00</span></dd><dd>Večernja misa je zahvalnica za proteklu godinu.</dd></div>
+      <div><dt>Sv. Bogorodica, Nova godina<br /><strong>Petak, 1. siječnja 2027.</strong></dt><dd><span class="mass-time">8:00</span><span class="mass-time">10:30</span><span class="mass-time">18:00</span></dd></div>
+    </dl></article>
+    <article class="schedule-card"><div class="schedule-card-heading"><span class="parish-topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6M9 5h6M4 21V12l8-5 8 5v9H4Z"/><path d="M10 21v-6h4v6"/></svg></span><h4>Siječanj</h4></div><dl class="schedule-list">
+      <div><dt>Druga nedjelja po Božiću<br /><strong>Nedjelja, 3. siječnja 2027.</strong></dt><dd><span class="mass-time">8:00</span><span class="mass-time">10:30</span><span class="mass-time">12:00</span><span class="mass-time">18:00</span></dd><dd>Pjevana Večernja iz časoslova u <strong>17:30</strong></dd><dd>Blagoslov vode na misi u <strong>8:00</strong></dd><dd>Godišnji župni statistički izvještaj na svim misama</dd></div>
+      <div><dt>Bogojavljenje<br /><strong>Srijeda, 6. siječnja 2027.</strong></dt><dd><span class="mass-time">8:00</span><span class="mass-time">10:30</span><span class="mass-time">18:00</span></dd></div>
+      <div><dt>Krštenje Gospodinovo<br /><strong>Nedjelja, 10. siječnja 2027.</strong></dt><dd><span class="mass-time">8:00</span><span class="mass-time">10:30</span><span class="mass-time">12:00</span><span class="mass-time">18:00</span></dd><dd>Pjevana Večernja iz časoslova u <strong>17:30</strong></dd></div>
+    </dl></article>
+  </div>
+</section>
 <!-- BOŽIĆ -->
-<div class="holiday-block" id="christmas-schedule">
-  <br /><br />
-  <b
-    ><span style="font-size: 1.429em"
-      >BOGOSLUŽJE U BOŽIĆNO VRIJEME</span
-    ></b
-  ><br /><br />
-
-  <b>SV. STJEPAN:</b>&nbsp; <b id="stjepan-date"></b><br />
-  Mise u 8, 10.30 i 18 sati.<br /><br />
-
-  <b>SVETA OBITELJ:</b>&nbsp; <b id="sveta-obitelj-date"></b
-  ><br />
-  Mise u 8, 10.30, 12 i 18 sati.<br /><br />
-
-  <b>STARA GODINA:</b>&nbsp; <b id="stara-godina-date"></b
-  ><br />
-  Jutarnja misa u 7 sati.<br />
-  Misa zahvalnica za proteklu godinu u 18 sati.<br /><br />
-
-  <b>SV. BOGORODICA, NOVA GODINA:</b>&nbsp;
-  <b id="nova-godina-date"></b><br />
-  Mise u 8, 10.30 i 18 sati.<br /><br />
-
-  <b>DRUGA NEDJELJA PO BOŽIĆU:</b>&nbsp;
-  <b id="druga-nedjelja-date"></b><br />
-  Mise u 8, 10.30, 12 i 18 sati.<br />
-  Blagoslov vode na misi u 8 sati.<br />
-  Godišnji župni statistički izvještaj na svim misama.<br />
-  Pjevana Večernja iz časoslova u 17.30 sati.<br /><br />
-
-  <b>BOGOJAVLJENJE:</b>&nbsp; <b id="bogojavljenje-date"></b
-  ><br />
-  Mise u 8, 10.30 i 18 sati.<br /><br />
-
-  <b>KRŠTENJE GOSPODINOVO:</b>&nbsp;
-  <b id="krstenje-gospodinovo-date"></b><br />
-  Mise u 8, 10.30, 12 i 18 sati.<br />
-  Pjevana Večernja iz časoslova u 17.30 sati.<br />
-</div>
           </div>
         </section>
         <section id="informacije" class="parish-schedule parish-activities" aria-labelledby="informacije-title">
@@ -504,7 +486,7 @@
         "
       ></div>
     </div>
-    <script src="index.js"></script>
+    <script src="index.js?v=20261226"></script>
     <script type="text/javascript">
       WebFontConfig = {
         google: {

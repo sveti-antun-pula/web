@@ -99,67 +99,16 @@ if (!easterStr) {
   });
 }
 
-const christmasVisibilityRanges = [
-  {
-    year: 2024,
-    from: new Date("2024-12-23"),
-    to: new Date("2025-01-12"),
-  },
-  {
-    year: 2025,
-    from: new Date("2025-12-23"),
-    to: new Date("2026-01-11"),
-  },
-  {
-    year: 2026,
-    from: new Date("2026-12-23"),
-    to: new Date("2027-01-10"),
-  },
-  {
-    year: 2027,
-    from: new Date("2027-12-23"),
-    to: new Date("2028-01-09"),
-  },
-  {
-    year: 2028,
-    from: new Date("2028-12-23"),
-    to: new Date("2029-01-07"),
-  },
-];
-
-const isChristmasVisible = christmasVisibilityRanges.some(({ from, to }) => {
-  // "to" is the last day shown, so hide only once that day has ended.
-  const end = new Date(to.getFullYear(), to.getMonth(), to.getDate() + 1);
-  return now >= from && now < end;
-});
-
-const container = document.getElementById("christmas-schedule");
-if (container) container.style.display = isChristmasVisible ? "block" : "none";
-
-const dateMap = {
-  "stjepan-date": "2026-12-26",
-  "sveta-obitelj-date": "2026-12-27",
-  "stara-godina-date": "2026-12-31",
-  "nova-godina-date": "2027-01-01",
-  "druga-nedjelja-date": "2027-01-03",
-  "bogojavljenje-date": "2027-01-06",
-  "krstenje-gospodinovo-date": "2027-01-10",
-};
-
-const format = (dateStr) => {
-  const d = new Date(dateStr);
-  return d.toLocaleDateString("hr-HR", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-};
-
-Object.entries(dateMap).forEach(([id, dateStr]) => {
-  const el = document.getElementById(id);
-  if (el) el.textContent = format(dateStr);
-});
+// Božić: the dates and Mass times are in the HTML and written for one season,
+// so show the block only from data-from to the end of data-until.
+const christmasBlock = document.getElementById("christmas-schedule");
+if (christmasBlock) {
+  const { from, until } = christmasBlock.dataset;
+  const start = new Date(`${from}T00:00`);
+  const end = new Date(`${until}T00:00`);
+  end.setDate(end.getDate() + 1);
+  christmasBlock.style.display = now >= start && now < end ? "block" : "none";
+}
 
 // Korizma: from Ash Wednesday (Easter - 46 days) to Saturday before Cvjetnica (Easter - 8 days)
 let isKorizmaVisible = false;

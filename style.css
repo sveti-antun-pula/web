@@ -2957,3 +2957,27 @@ header#ttr_header.parish-header {
   .seasonal-grid, .blessing-list { grid-template-columns: minmax(0, 1fr); }
   .blessing-card { padding: 18px 18px 6px; }
 }
+
+/* Božić: evergreen background with gold stars, gold and berry-red accents. */
+.seasonal-schedules > .christmas-card {
+  border-color: #c9a24d;
+  background: radial-gradient(ellipse 440px 95px at 50% 150px, #1b3b2d 75%, rgba(27, 59, 45, 0)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='310' height='250' fill='%23e6c677'%3E%3Cpath d='M30 27L31.5 32.5 37 34 31.5 35.5 30 41 28.5 35.5 23 34 28.5 32.5Z' opacity='0.55'/%3E%3Cpath d='M120 66L120.9 69.1 124 70 120.9 70.9 120 74 119.1 70.9 116 70 119.1 69.1Z' opacity='0.4'/%3E%3Cpath d='M205 19L206.1 22.9 210 24 206.1 25.1 205 29 203.9 25.1 200 24 203.9 22.9Z' opacity='0.5'/%3E%3Cpath d='M262 88L263.8 94.2 270 96 263.8 97.8 262 104 260.2 97.8 254 96 260.2 94.2Z' opacity='0.35'/%3E%3Cpath d='M70 123L71.1 126.9 75 128 71.1 129.1 70 133 68.9 129.1 65 128 68.9 126.9Z' opacity='0.35'/%3E%3Cpath d='M170 144L171.3 148.7 176 150 171.3 151.3 170 156 168.7 151.3 164 150 168.7 148.7Z' opacity='0.45'/%3E%3Cpath d='M290 176L290.9 179.1 294 180 290.9 180.9 290 184 289.1 180.9 286 180 289.1 179.1Z' opacity='0.5'/%3E%3Cpath d='M24 196L24.9 199.1 28 200 24.9 200.9 24 204 23.1 200.9 20 200 23.1 199.1Z' opacity='0.4'/%3E%3Cpath d='M110 209L111.5 214.5 117 216 111.5 217.5 110 223 108.5 217.5 103 216 108.5 214.5Z' opacity='0.3'/%3E%3Cpath d='M226 222L226.9 225.1 230 226 226.9 226.9 226 230 225.1 226.9 222 226 225.1 225.1Z' opacity='0.45'/%3E%3C/svg%3E"), linear-gradient(160deg, #1d4032, #14301f 60%, #0f2619);
+  box-shadow: inset 0 0 0 5px #14301f, inset 0 0 0 6px rgba(230, 198, 119, 0.45);
+}
+.christmas-card .seasonal-card-header { flex-direction: column; gap: 10px; margin-bottom: 12px; text-align: center; }
+.christmas-card .seasonal-card-header .parish-topic-icon { width: 64px; height: 64px; border-radius: 50%; background: radial-gradient(circle, rgba(230, 198, 119, 0.38), rgba(230, 198, 119, 0) 70%); color: #f0d48a; }
+.christmas-card .seasonal-card-header svg { width: 48px; height: 48px; }
+.christmas-card .seasonal-eyebrow { color: #e6c677; }
+.christmas-card .seasonal-card-header h3 { font-size: 32px; color: #fffaf0; }
+.christmas-card .seasonal-intro { margin: 0 0 26px; font-family: Georgia, "Times New Roman", serif; font-size: 18px; font-style: italic; text-align: center; color: #f0dfb4; }
+.christmas-card .schedule-card { border-color: #e6d3a0; border-top: 4px solid #a3282f; background: #fffdf8; }
+.christmas-card .schedule-card .parish-topic-icon { background: #f8ecec; color: #a3282f; }
+.christmas-card .schedule-list > div { border-top-color: #eee0bb; }
+.christmas-card .schedule-list dt { font-size: 17px; }
+.christmas-card .schedule-list dt strong { font-size: 15px; font-weight: 500; color: #a3282f; }
+.christmas-card .mass-time { background: #1d4032; color: #fbeec9; }
+@media (max-width: 767px) {
+  .christmas-card .seasonal-card-header h3 { font-size: 25px; }
+  .christmas-card .seasonal-intro { font-size: 16px; }
+  .christmas-card .mass-time { padding: 5px 9px; margin-right: 4px; font-size: 18px; }
+}
