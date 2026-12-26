@@ -2971,6 +2971,7 @@ header#ttr_header.parish-header {
 .christmas-card .seasonal-card-header h3 { font-size: 32px; color: #fffaf0; }
 .christmas-card .seasonal-intro { margin: 0 0 26px; font-family: Georgia, "Times New Roman", serif; font-size: 18px; font-style: italic; text-align: center; color: #f0dfb4; }
 .christmas-card .schedule-card { border-color: #e6d3a0; border-top: 4px solid #a3282f; background: #fffdf8; }
+.christmas-card .schedule-card[hidden] + .schedule-card { grid-column: 1 / -1; }
 .christmas-card .schedule-card .parish-topic-icon { background: #f8ecec; color: #a3282f; }
 .christmas-card .schedule-list > div { border-top-color: #eee0bb; }
 .christmas-card .schedule-list dt { font-size: 17px; }

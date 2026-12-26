@@ -99,15 +99,135 @@ if (!easterStr) {
   });
 }
 
-// Božić: the dates and Mass times are in the HTML and written for one season,
-// so show the block only from data-from to the end of data-until.
+// Božić: the Mass times are the same every year, so the schedule is worked out
+// from the calendar. Feasts that fall on a Sunday get the Sunday Masses. Years
+// with a Sunday Badnjak, or with no Sunday between 2 and 5 January, follow the
+// parish's 2023 notice (static/bozic_2023.pdf).
+function christmasDays(year) {
+  const dec = (d) => new Date(year, 11, d);
+  const jan = (d) => new Date(year + 1, 0, d);
+  const isSunday = (date) => date.getDay() === 0;
+  // The first Sunday on or after the given date.
+  const sundayFrom = (date) =>
+    new Date(date.getFullYear(), date.getMonth(), date.getDate() + ((7 - date.getDay()) % 7));
+
+  const feastMasses = ["8:00", "10:30", "18:00"];
+  const sundayMasses = ["8:00", "10:30", "12:00", "18:00"];
+  const massesOn = (date) => (isSunday(date) ? sundayMasses : feastMasses);
+  const vespers = "Pjevana Večernja iz časoslova u <strong>17:30</strong>";
+  const vespersOn = (date) => (isSunday(date) ? [vespers] : []);
+  const report = "Godišnji župni statistički izvještaj";
+
+  const badnjak = dec(24);
+  const stjepan = dec(26);
+  const staraGodina = dec(31);
+  // Sunday between Božić and Nova godina; none when Božić itself is a Sunday.
+  const obitelj = sundayFrom(stjepan);
+  const hasObitelj = obitelj <= staraGodina;
+  // Sunday between Nova godina and Bogojavljenje; some years have none.
+  const drugaNedjelja = sundayFrom(jan(2));
+  const hasDrugaNedjelja = drugaNedjelja < jan(6);
+  const sameDay = (a, b) => a.getTime() === b.getTime();
+
+  const days = [
+    {
+      name: "Badnjak",
+      date: badnjak,
+      masses: isSunday(badnjak)
+        ? ["8:00", "10:30", "12:00", "21:00", "24:00"]
+        : ["6:30", "21:00", "24:00"],
+      notes: [
+        ...(isSunday(badnjak) ? ["Nema mise u 18:00."] : ["Zornica u <strong>6:30</strong>"]),
+        "Misa bdijenja u <strong>21:00</strong>, polnoćka u <strong>24:00</strong>",
+        "Božićni koncert u <strong>23:30</strong>",
+      ],
+    },
+    { name: "Božić", date: dec(25), masses: sundayMasses, notes: [vespers] },
+    {
+      name: sameDay(obitelj, stjepan) ? "Sveta Obitelj, sv. Stjepan" : "Sv. Stjepan",
+      date: stjepan,
+      masses: massesOn(stjepan),
+      notes: [],
+    },
+  ];
+  if (hasObitelj && !sameDay(obitelj, stjepan) && !sameDay(obitelj, staraGodina)) {
+    days.push({ name: "Sveta Obitelj", date: obitelj, masses: sundayMasses, notes: [] });
+  }
+  days.push(
+    {
+      name: isSunday(staraGodina) ? "Sveta Obitelj, Stara godina" : "Stara godina",
+      date: staraGodina,
+      masses: isSunday(staraGodina) ? sundayMasses : ["7:00", "18:00"],
+      notes: [
+        ...vespersOn(staraGodina),
+        "Večernja misa je zahvalnica za proteklu godinu.",
+        ...(hasDrugaNedjelja ? [] : [`${report} na misi u <strong>18:00</strong>`]),
+      ],
+    },
+    {
+      name: "Sv. Bogorodica, Nova godina",
+      date: jan(1),
+      masses: massesOn(jan(1)),
+      notes: vespersOn(jan(1)),
+    },
+    hasDrugaNedjelja
+      ? {
+          name: "Druga nedjelja po Božiću",
+          date: drugaNedjelja,
+          masses: sundayMasses,
+          notes: [vespers, "Blagoslov vode na misi u <strong>8:00</strong>", `${report} na svim misama`],
+        }
+      : {
+          name: "Uoči Bogojavljenja",
+          date: jan(5),
+          masses: ["18:00"],
+          notes: ["Misa s blagoslovom vode"],
+        },
+    {
+      name: "Bogojavljenje",
+      date: jan(6),
+      masses: massesOn(jan(6)),
+      notes: vespersOn(jan(6)),
+    },
+    {
+      name: "Krštenje Gospodinovo",
+      date: sundayFrom(jan(7)),
+      masses: sundayMasses,
+      notes: [vespers],
+    }
+  );
+  return days;
+}
+
+// Shown from 23 December to the end of Krštenje Gospodinovo. Past days drop off.
 const christmasBlock = document.getElementById("christmas-schedule");
 if (christmasBlock) {
-  const { from, until } = christmasBlock.dataset;
-  const start = new Date(`${from}T00:00`);
-  const end = new Date(`${until}T00:00`);
-  end.setDate(end.getDate() + 1);
-  christmasBlock.style.display = now >= start && now < end ? "block" : "none";
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const year = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
+  const upcoming = christmasDays(year).filter(({ date }) => date >= today);
+  const isVisible = today >= new Date(year, 11, 23) && upcoming.length > 0;
+
+  const months = ["siječnja", "prosinca"];
+  const weekdays = ["Nedjelja", "Ponedjeljak", "Utorak", "Srijeda", "Četvrtak", "Petak", "Subota"];
+  const dayHtml = ({ name, date, masses, notes }) => {
+    const month = months[date.getMonth() === 0 ? 0 : 1];
+    const when = `${weekdays[date.getDay()]}, ${date.getDate()}. ${month} ${date.getFullYear()}.`;
+    const times = masses.map((time) => `<span class="mass-time">${time}</span>`).join("");
+    const extra = notes.map((note) => `<dd>${note}</dd>`).join("");
+    return `<div><dt>${name}<br /><strong>${when}</strong></dt><dd>${times}</dd>${extra}</div>`;
+  };
+  const fill = (id, days) => {
+    const list = document.getElementById(id);
+    list.innerHTML = days.map(dayHtml).join("");
+    list.closest(".schedule-card").hidden = days.length === 0;
+  };
+
+  const newYear = new Date(year + 1, 0, 1);
+  fill("christmas-december", upcoming.filter(({ date }) => date <= newYear));
+  fill("christmas-january", upcoming.filter(({ date }) => date > newYear));
+  document.getElementById("christmas-year").textContent = year;
+  document.getElementById("christmas-new-year").textContent = year + 1;
+  christmasBlock.style.display = isVisible ? "block" : "none";
 }
 
 // Korizma: from Ash Wednesday (Easter - 46 days) to Saturday before Cvjetnica (Easter - 8 days)
