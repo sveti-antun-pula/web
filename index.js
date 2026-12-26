@@ -100,9 +100,9 @@ if (!easterStr) {
 }
 
 // Božić: the Mass times are the same every year, so the schedule is worked out
-// from the calendar. Feasts that fall on a Sunday get the Sunday Masses. Years
-// with a Sunday Badnjak, or with no Sunday between 2 and 5 January, follow the
-// parish's 2023 notice (static/bozic_2023.pdf).
+// from the calendar, following the parish's 2026 notice. Feasts that fall on a
+// Sunday get the Sunday Masses. Years with a Sunday Badnjak, or with no Sunday
+// between 2 and 5 January, follow the 2023 notice (static/bozic_2023.pdf).
 function christmasDays(year) {
   const dec = (d) => new Date(year, 11, d);
   const jan = (d) => new Date(year + 1, 0, d);
@@ -116,6 +116,7 @@ function christmasDays(year) {
   const massesOn = (date) => (isSunday(date) ? sundayMasses : feastMasses);
   const vespers = "Pjevana Večernja iz časoslova u <strong>17:30</strong>";
   const vespersOn = (date) => (isSunday(date) ? [vespers] : []);
+  const sijana = "Svetište Gospe od Milosti u Šijani: misa";
   const report = "Godišnji župni statistički izvještaj";
 
   const badnjak = dec(24);
@@ -128,6 +129,9 @@ function christmasDays(year) {
   const drugaNedjelja = sundayFrom(jan(2));
   const hasDrugaNedjelja = drugaNedjelja < jan(6);
   const sameDay = (a, b) => a.getTime() === b.getTime();
+  // Water is blessed on 5 January at 18:00, but when that is a Sunday it is
+  // blessed at the 8:00 Mass, as in January 2025.
+  const waterOnSunday = isSunday(jan(5));
 
   const days = [
     {
@@ -140,18 +144,19 @@ function christmasDays(year) {
         ...(isSunday(badnjak) ? ["Nema mise u 18:00."] : ["Zornica u <strong>6:30</strong>"]),
         "Misa bdijenja u <strong>21:00</strong>, polnoćka u <strong>24:00</strong>",
         "Božićni koncert u <strong>23:30</strong>",
+        `${sijana} bdijenja u <strong>20:00</strong>`,
       ],
     },
-    { name: "Božić", date: dec(25), masses: sundayMasses, notes: [vespers] },
+    { name: "Božić", date: dec(25), masses: sundayMasses, notes: [vespers, `${sijana} u <strong>9:30</strong>`] },
     {
       name: sameDay(obitelj, stjepan) ? "Sveta Obitelj, sv. Stjepan" : "Sv. Stjepan",
       date: stjepan,
       masses: massesOn(stjepan),
-      notes: [],
+      notes: vespersOn(stjepan),
     },
   ];
   if (hasObitelj && !sameDay(obitelj, stjepan) && !sameDay(obitelj, staraGodina)) {
-    days.push({ name: "Sveta Obitelj", date: obitelj, masses: sundayMasses, notes: [] });
+    days.push({ name: "Sveta Obitelj", date: obitelj, masses: sundayMasses, notes: [vespers] });
   }
   days.push(
     {
@@ -170,21 +175,32 @@ function christmasDays(year) {
       masses: massesOn(jan(1)),
       notes: vespersOn(jan(1)),
     },
-    hasDrugaNedjelja
-      ? {
-          name: "Druga nedjelja po Božiću",
-          date: drugaNedjelja,
-          masses: sundayMasses,
-          notes: [vespers, "Blagoslov vode na misi u <strong>8:00</strong>", `${report} na svim misama`],
-        }
-      : {
-          name: "Uoči Bogojavljenja",
-          date: jan(5),
-          masses: ["18:00"],
-          notes: ["Misa s blagoslovom vode"],
-        },
+    ...(hasDrugaNedjelja
+      ? [
+          {
+            name: "Druga nedjelja po Božiću",
+            date: drugaNedjelja,
+            masses: sundayMasses,
+            notes: [
+              ...(waterOnSunday ? ["Blagoslov vode na misi u <strong>8:00</strong>"] : []),
+              `${report} na svim misama`,
+              vespers,
+            ],
+          },
+        ]
+      : []),
+    ...(waterOnSunday
+      ? []
+      : [
+          {
+            name: "Svečani blagoslov vode",
+            date: jan(5),
+            masses: ["18:00"],
+            notes: ["Sveta misa s blagoslovom vode"],
+          },
+        ]),
     {
-      name: "Bogojavljenje",
+      name: "Bogojavljenje – Tri kralja",
       date: jan(6),
       masses: massesOn(jan(6)),
       notes: vespersOn(jan(6)),
